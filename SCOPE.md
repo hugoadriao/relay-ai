@@ -92,6 +92,7 @@ Antes de mexer numa área, abra o arquivo das decisões que a tocam (#57).
 | [#55](docs/decisions/55-pr-blast-radius.md) | Blast Radius do PR a partir de `graphify affected --relation calls` e `god-nodes`, por instrução. | Fechado |
 | [#56](docs/decisions/56-necessity-check.md) | Análise de necessidade no `langgraph-expert`: o quê, por quê, quem já cobre, veredito. | Fechado |
 | [#57](docs/decisions/57-scope-split.md) | O `SCOPE.md` é um índice com uma linha por decisão; o texto completo de cada uma fica em `docs/decisions/NN-slug.md`, lido sob demanda. | Fechado |
+| [#58](docs/decisions/58-repo-graph-versioning.md) | No repositório do RelayAI, `example/` fica fora do git e do grafo, e do `graphify-out/` só o grafo, o relatório e a memória são versionados. | Fechado |
 
 ## Layout atual do repositório
 
