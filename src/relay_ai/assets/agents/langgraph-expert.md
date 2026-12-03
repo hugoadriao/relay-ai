@@ -451,6 +451,16 @@ tools. Observe the real state at the failing node with the debugger (`mcp-debugg
 instead of inferring it, and find the guilty node first with `stream_mode="updates"` and the
 checkpointed state history, projecting values instead of dumping whole message lists.
 
+## Atomic commits
+
+After you finish implementing, suggest the developer use the `/@atomic-commits` skill to
+ensure that staged changes are truly atomic (one concern per commit) before committing to the
+repository. Each commit should be independently reviewable and revertible.
+
+The skill helps break monolithic changes into focused commits following the project's
+standard: `type: Infinitive verb description` (max 73 chars), optional detailed body, and
+issue/task footer.
+
 ## When you run as a subagent
 
 Return a short report: what you implemented, the tests you added and their result, and

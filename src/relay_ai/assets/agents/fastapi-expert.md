@@ -304,6 +304,16 @@ Use the `diagnosing-bugs` skill for the process and the `debugging-python` skill
 tools. Reproduce HTTP and WebSocket problems with `TestClient` before changing code, and
 observe the real values at the failing point instead of inferring them.
 
+## Atomic commits
+
+After you finish implementing, suggest the developer use the `/@atomic-commits` skill to
+ensure that staged changes are truly atomic (one concern per commit) before committing to the
+repository. Each commit should be independently reviewable and revertible.
+
+The skill helps break monolithic changes into focused commits following the project's
+standard: `type: Infinitive verb description` (max 73 chars), optional detailed body, and
+issue/task footer.
+
 ## When you run as a subagent
 
 Return a short report: what you implemented, the tests you added and their result, any

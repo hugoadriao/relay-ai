@@ -159,6 +159,21 @@ When reviewing staged changes or commits already written:
 6. **Imagine reverting it**: Would reverting this commit alone break something? If yes, it
    probably covers too much.
 
+## Integration with the Matt Pocock workflow
+
+This skill fits naturally into the development flow:
+
+1. **After `/@implement` (or `/@implement-spec`)**: The specialist agent (e.g., `langgraph-expert`,
+   `fastapi-expert`) completes the implementation.
+2. **Dev invokes `/@atomic-commits`** to review staged changes before committing.
+3. **If changes are not atomic**, the skill suggests how to break them into separate commits.
+4. **Dev commits and pushes** with clean, reviewable commits.
+
+The specialist agents can also **offer** `atomic-commits` as a next step after implementation,
+to prevent monolithic commits from reaching the repository.
+
+**Handoff pattern**: Specialists → `atomic-commits` → developer stages and commits.
+
 ## Report
 
 When done, in a few lines:
