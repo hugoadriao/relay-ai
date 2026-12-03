@@ -86,6 +86,7 @@ mesmo passo. Suporte a outras ferramentas (Claude Code, Codex, Cursor, etc.) fic
 | 53 | **Versão mínima do Graphify 0.9.94** com oferta de atualização (revisa #29). | Fechado |
 | 54 | **Grafo atualizado sob demanda pelos agentes** (`graphify update .` no início da tarefa e após editar). | Fechado |
 | 55 | **Blast Radius do PR a partir do grafo**: `graphify affected` + `god-nodes` para risco de mudanças. | Fechado |
+| 56 | **Skill `atomic-commits`**: validar e quebrar commits não-atômicos; padrão tipo + verbo infinitivo + descrição (máx 73 chars) + corpo opcional + footer (issue/task); ambas user-invoked (`/@atomic-commits`) e model-invoked; respeita hooks locais. | Fechado |
 
 Veja **[STRUCTURE.md](STRUCTURE.md)** para:
 - Layout atual do repositório
