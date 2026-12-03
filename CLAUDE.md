@@ -10,7 +10,9 @@ local (Graphify).
 ## Antes de fazer qualquer coisa
 
 O `SCOPE.md` acima é a fonte única de verdade de toda decisão arquitetural já tomada
-neste projeto. Leia a tabela de decisões inteira antes de sugerir qualquer mudança que
+neste projeto. Sua tabela é um índice (uma linha por decisão); o texto completo de cada
+uma está em `docs/decisions/NN-slug.md` (#57). Leia o índice inteiro e abra o arquivo de
+cada decisão que toca a área em que vai mexer antes de sugerir qualquer mudança que
 contradiga alguma delas — se achar que uma decisão fechada merece ser revista, pergunte
 antes de simplesmente ignorá-la.
 
@@ -49,8 +51,10 @@ As seções "Planejado" e "Em aberto" do `SCOPE.md` são o trabalho pendente mai
 
 - Nomes de skills, comandos e identificadores: sempre em inglês.
 - Documentação de apoio (este arquivo, `SCOPE.md`, `README.md`): pode ficar em português.
-- Toda decisão nova vai para a tabela de decisões do `SCOPE.md`, no mesmo formato das
-  existentes — não deixe decisões só na conversa.
+- Toda decisão nova vai para o `SCOPE.md` (uma linha no índice, com link) e para um arquivo
+  em `docs/decisions/NN-slug.md` com o texto completo, no mesmo formato dos existentes — não
+  deixe decisões só na conversa. Ao revisar uma decisão, atualize o status nos dois lugares.
+  Mantenha o índice curto: o `SCOPE.md` é importado a cada sessão e tem limite de 40k caracteres.
 
 ## Agent skills
 
@@ -64,4 +68,4 @@ Default vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 
 ### Domain docs
 
-Single-context; architectural decisions live in the `SCOPE.md` decision table, not in `docs/adr/`. See `docs/agents/domain.md`.
+Single-context; architectural decisions live in the `SCOPE.md` decision index and `docs/decisions/`, not in `docs/adr/`. See `docs/agents/domain.md`.
