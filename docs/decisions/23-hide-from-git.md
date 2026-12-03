@@ -1,0 +1,7 @@
+# Decisão #23 — hide-from-git
+
+> O que o `init` instala fica no bloco `relay-ai` do `.git/info/exclude`; arquivos do Graphify seguem visíveis; arquivos já versionados são alterados com aviso.
+
+**Status:** Fechado — exceção da #49: os dois derivados da memória do Graphify (`LESSONS.md`, `.graphify_learning.json`) entram no bloco
+
+**O que o `init` instala não aparece no git.** Em repositórios git, o `init` registra no **`.git/info/exclude`** (local, não versionado — nem o próprio arquivo de exclusão aparece no git; preferido ao `.gitignore`, que viraria ele mesmo uma alteração) um bloco entre `# relay-ai:start`/`# relay-ai:end`, reescrito a cada execução: (a) cada agente e cada pasta de skill instalados (RelayAI e Matt — só os nossos, nunca a pasta inteira, para não esconder agentes/skills do dev); (b) os arquivos compartilhados que o próprio `init` criou (`.github/copilot-instructions.md`, `.vscode/mcp.json`, `.graphifyignore`), lembrados entre execuções pelo próprio bloco. Os padrões levam o prefixo da subpasta quando o projeto não é a raiz do repositório. **Arquivos do Graphify** (`graphify-out/`, `.gitattributes`) **continuam visíveis**, seguindo o padrão dele (#11) de versionar o grafo. **Arquivos que já eram versionados** e foram alterados pelo `init` não podem ser escondidos: o `init` altera e **avisa** ao final, cabendo ao dev decidir se commita. Fora de repositório git, esse passo é pulado.

@@ -1,0 +1,7 @@
+# Decisão #31 — mcp-debugger
+
+> Debugger: mcp-debugger 0.25.1 (stdio, versão fixada, sem IDE); `debugpy` fora das dependências do projeto.
+
+**Status:** Fechado — revisto por #41: sem Node o `init` avisa e segue, e o comando ganhou `--prefer-offline` com o cache aquecido no `init`; a skill oficial é instalada pela #46
+
+**Debugger: [mcp-debugger](https://github.com/debugmcp/mcp-debugger)** (MIT), no lugar da decisão #27: roda **sem IDE**, então serve às duas plataformas, e não depende de extensão do VS Code. Configurado como servidor **stdio** via `npx -y @debugmcp/mcp-debugger@0.25.1 stdio`, com **versão fixada** (atualização só depois de revisão). **Auditoria da 0.25.1** (pacote do npm inspecionado sem executar): sem telemetria (a palavra só aparece como categoria DAP que ele filtra); sem conexões de saída (rede só para `127.0.0.1` e o debugpy local; o transporte HTTP do winston vem empacotado mas não é usado, os logs vão só para console e arquivo); em stdio nem abre porta; o único tráfego é o `npx` baixar o pacote. Python: o `debugpy` **não** entra nas dependências do projeto — o alvo roda com `uv run --with debugpy python -m debugpy --listen 127.0.0.1:5678 --wait-for-client -m pytest ...` (modo attach), o que também cobre rodar um teste pytest. **Node.js 22+ é pré-requisito obrigatório**: o `init` **aborta** sem ele (como sem o uv), com comandos de instalação por sistema; o README tem um guia de instalação junto dos pré-requisitos.
